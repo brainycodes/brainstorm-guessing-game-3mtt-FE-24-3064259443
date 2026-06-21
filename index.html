@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrainStorm - Examination Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+
+    <!-- Main Exam Container -->
+    <div class="exam-container">
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen">
+            <div class="start-content">
+                <div class="exam-badge">CERTIFICATION EXAM</div>
+                <h1 class="gradient-text">BrainStorm</h1>
+                <p class="exam-subtitle">Web Development Knowledge Assessment</p>
+                
+                <div class="exam-rules">
+                    <div class="rule-item">
+                        <span class="rule-icon">&#183;</span>
+                        <span>Fellow ID: FE/24/3064259443</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">&#183;</span>
+                        <span>10 multiple-choice questions</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">&#183;</span>
+                        <span>10 points per correct answer</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">&#183;</span>
+                        <span>No time limit - take your time</span>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">&#183;</span>
+                        <span>Results shown at the end</span>
+                    </div>
+                </div>
+                
+                <button id="startBtn" class="btn btn-primary">
+                    Start Examination
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen hidden">
+            <div class="exam-layout">
+                <!-- Main Question Area -->
+                <div class="question-area">
+                    <div class="exam-header">
+                        <div class="exam-title-row">
+                            <span class="exam-label">BrainStorm Examination</span>
+                            <span id="progressBadge" class="progress-badge">Question 1 of 10</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="question-block">
+                        <span id="questionNumber" class="question-number">Question 1</span>
+                        <h2 id="question" class="question-text"></h2>
+                    </div>
+
+                    <div id="options" class="options-list"></div>
+
+                    <div id="feedback" class="feedback-box hidden">
+                        <span id="feedbackText"></span>
+                    </div>
+                    
+                    <div class="action-row">
+                        <button id="prevBtn" class="btn btn-outline hidden">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="15 18 9 12 15 6"/>
+                            </svg>
+                            Previous
+                        </button>
+                        <button id="nextBtn" class="btn btn-primary hidden">
+                            Next
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="9 18 15 12 9 6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sidebar Panel -->
+                <div class="sidebar-panel">
+                    <div class="panel-header">
+                        <h3>Questions</h3>
+                        <span id="sidebarScore" class="sidebar-score">Score: 0</span>
+                    </div>
+                    
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-dot answered"></span>
+                            <span>Answered</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot current"></span>
+                            <span>Current</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot unanswered"></span>
+                            <span>Unanswered</span>
+                        </div>
+                    </div>
+
+                    <div id="questionGrid" class="question-grid"></div>
+                    
+                    <button id="submitExamBtn" class="btn btn-submit hidden">
+                        Submit Exam
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="endScreen" class="screen hidden">
+            <div class="end-content">
+                <div class="result-header">
+                    <div id="resultIcon" class="result-grade">S</div>
+                    <h2 id="resultTitle" class="gradient-text">Excellent</h2>
+                    <p id="resultMessage" class="result-msg">Outstanding performance.</p>
+                </div>
+                
+                <div class="score-display">
+                    <div class="score-circle">
+                        <svg class="score-ring" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="6"/>
+                            <circle id="scoreRingFill" cx="50" cy="50" r="42" fill="none" stroke="url(#scoreGradient)" stroke-width="6" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/>
+                            <defs>
+                                <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#6c5ce7"/>
+                                    <stop offset="100%" stop-color="#a78bfa"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="score-inner">
+                            <span id="finalScore" class="score-big">0</span>
+                            <span class="score-total">/ 100</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-row">
+                    <div class="stat-cell correct-stat">
+                        <span id="correctCount" class="stat-value">0</span>
+                        <span class="stat-label">Correct</span>
+                    </div>
+                    <div class="stat-cell wrong-stat">
+                        <span id="wrongCount" class="stat-value">0</span>
+                        <span class="stat-label">Wrong</span>
+                    </div>
+                    <div class="stat-cell accuracy-stat">
+                        <span id="accuracy" class="stat-value">0%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                </div>
+                
+                <button id="restartBtn" class="btn btn-primary">
+                    Retake Exam
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="1 4 1 10 7 10"/>
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
